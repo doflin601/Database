@@ -44,7 +44,38 @@ ORDER BY order_id;
 
 SELECT o.order_id, c.customer_id, c.name, o.amount
 FROM customers AS c
-INNER JOIN orders AS o ON c.customer_id = o.customer_id
+INNER JOIN orders AS o ON c.customer_id = o.customer_id -- inner join 두 테이블에 공통 변수
 ORDER BY o.order_id;
 
+SELECT c.customer_id, c.name, o.amount, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o ON c.customer_id = o.customer_id -- inner join 두 테이블에 공통 변수
+ORDER BY c.customer_id, o.order_id;
+
+SELECT c.customer_id, c.name
+FROM customers AS c
+LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
+
+SELECT c.customer_id, c.name, 
+    COUNT(o.order_id) AS order_count,
+    COALESCE (SUM(o.amount),0) AS total
+FROM customers AS c
+LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.name
+ORDER BY c.customer_id;
+
+SELECT AVG(amount) AS avg_amount FROM orders;
+SELECT * FROM orders WHERE amount > 11000
+ORDER BY amount DESC;
+
+SELECT * FROM orders 
+WHERE amount >= (SELECT AVG(amount) AS avg_amount FROM orders)
+ORDER BY amount DESC;
+
+SELECT customer_id FROM orders WHERE amount >= 12000; 
+ 
+SELECT customer_id, name FROM customers
+WHERE customer_id IN (SELECT customer_id FROM orders WHERE amount >= 12000)
+ORDER BY customer_id; -- 값이 여러개이면 IN
 
