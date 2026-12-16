@@ -1,0 +1,21 @@
+CREATE DATABASE lab;
+USE lab;
+
+CREATE TABLE customors(
+customer_id INT AUTO_INCREMENT PRIMARY KEY,
+NAME VARCHAR(40) NOT NULL);
+
+DESC customors;
+
+
+INSERT INTO customors (NAME) VALUES 
+('지우'), ('민서'), ('하늘'), ('지우');
+
+SELECT * FROM customors;
+
+CREATE TABLE orders(
+order_id INT AUTO_INCREMENT PRIMARY KEY,
+customor_id INT NOT NULL,
+amount INT NOT NULL CHECK(amount > 0),
+FOREIGN KEY (customor_id) 
+  REFERENCES customors(customor_id) ON DELETE RESTRICT;  --참조하는 부모 테이블 삭제 방지
