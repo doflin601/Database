@@ -1,21 +1,44 @@
 CREATE DATABASE lab;
 USE lab;
 
-CREATE TABLE customors(
-customor_id INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE customers(
+customer_id INT AUTO_INCREMENT PRIMARY KEY,
 NAME VARCHAR(40) NOT NULL);
 
-DESC customors;
+DESC customers;
 
 
-INSERT INTO customors (NAME) VALUES 
+INSERT INTO customers (NAME) VALUES 
 ('지우'), ('민서'), ('하늘'), ('지우');
 
-SELECT * FROM customors;
+SELECT * FROM customers;
 
 CREATE TABLE orders(
 order_id INT AUTO_INCREMENT PRIMARY KEY,
-customor_id INT NOT NULL,
+customer_id INT NOT NULL,
 amount INT NOT NULL CHECK(amount > 0),
-FOREIGN KEY (customor_id) 
-  REFERENCES customors(customor_id) ON DELETE RESTRICT;  --참조하는 부모 테이블 삭제 방지
+FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE RESTRICT);  
+  
+DESC orders;
+
+INSERT INTO orders (order_id, customer_id, amount) VALUES 
+(101, 1, 12000), (102, 1, 8000),
+(103, 2, 20000), (104, 4, 4000);
+
+SELECT * FROM orders;
+SELECT * FROM customers;
+
+# INSERT INTO customers VALUES (1, '유진'); 에러 (primary key, 중복 불가)
+# INSERT INTO orders VALUE (105, 99, 5000); 에러 (foreign key, 99번 고객 참조 불가)
+# DELETE FROM customers WHERE customer_id=1; 에러 (on delete restrict, 참조하는 부모 삭제 불가)
+
+SELECT COUNT(*) AS customers_left FROM customers; 
+
+SELECT order_id, amount 
+FROM orders
+WHERE amount >= 10000
+ORDER BY amount DESC;
+
+SELECT order_id, customer_id, amount FROM orders WHERE customer_id = 1 AND amount < 10000
+ORDER BY order_id;
+
